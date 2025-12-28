@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPNOTEC NEON | ULTIMATE INTERFACE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Exo+2:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* NEON Color Palette */
+            --neon-violet: #9d00ff;
+            --neon-indigo: #5d00ff;
+            --neon-blue: #00a2ff;
+            --neon-cyan: #00ffea;
+            --neon-green: #00ff9d;
+            --neon-yellow: #fff000;
+            --neon-orange: #ff5d00;
+            --neon-red: #ff0000;
+            --neon-pink: #ff00cc;
+            --neon-white: #ffffff;
+            
+            /* UI Colors */
+            --bg-color: #000000;
+            --device-glass: rgba(10, 10, 20, 0.9);
+            --glass-border: rgba(100, 100, 255, 0.2);
+            --text-primary: #ffffff;
+            --text-secondary: #cccccc;
+            --text-neon: #00ffea;
+            
+            /* Effects */
+            --neon-glow: 0 0 20px;
+            --glass-blur: blur(20px);
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            
+            /* Key States */
+            --key-glass: rgba(40, 40, 60, 0.6);
+            --key-pressed: rgba(100, 100, 255, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            font-family: 'Exo 2', sans-serif;
+        }
+
+        body {
+            background: var(--bg-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated Background - IPNOTEC Grid */
+        .ipnotec-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(157, 0, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 234, 0.05) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: -2;
+            animation: gridMove 40s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(60px, 60px); }
+        }
+
+        /* Glassmorphic Device Frame */
+        .neon-device {
+            width: 440px;
+            height: 850px;
+            background: var(--device-glass);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border-radius: 35px;
+            position: relative;
+            box-shadow: 
+                0 0 0 1px rgba(255, 255, 255, 0.1),
+                0 30px 60px rgba(0, 0, 0, 0.9),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            z-index: 1;
+        }
+
+        /* Left Vertical Color Bar */
+        .vertical-color-bar {
+            position: absolute;
+            left: 5px;
+            top: 100px;
+            bottom: 100px;
+            width: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 10px 0;
+            z-index: 5;
+            border-radius: 0 10px 10px 0;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .color-segment {
+            flex: 1;
+            width: 100%;
+            opacity: 0.3;
+            transition: all 0.5s ease;
+            border-radius: 2px;
+            position: relative;
+        }
+
+        .color-segment.active {
+            opacity: 1;
+            box-shadow: 0 0 15px currentColor;
+            animation: segmentPulse 2s infinite;
+        }
+
+        @keyframes segmentPulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        /* Frame Border Glow */
+        .frame-glow {
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            border-radius: 37px;
+            background: transparent;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+        }
+
+        /* Device Top Bar with Three Dots */
+        .device-top-bar {
+            height: 40px;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Three Dots Indicator with Slow Animation */
+        .three-dots-indicator {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .status-dot:nth-child(1) {
+            background: var(--neon-cyan);
+            animation: dotPulseCyan 3s infinite;
+        }
+
+        .status-dot:nth-child(2) {
+            background: var(--neon-violet);
+            animation: dotPulseViolet 3s infinite 0.5s;
+        }
+
+        .status-dot:nth-child(3) {
+            background: var(--neon-green);
+            animation: dotPulseGreen 3s infinite 1s;
+        }
+
+        @keyframes dotPulseCyan {
+            0%, 100% { 
+                opacity: 0.4;
+                box-shadow: 0 0 5px var(--neon-cyan);
+            }
+            50% { 
+                opacity: 1;
+                box-shadow: 0 0 20px var(--neon-cyan), 0 0 30px var(--neon-cyan);
+            }
+        }
+
+        @keyframes dotPulseViolet {
+            0%, 100% { 
+                opacity: 0.4;
+                box-shadow: 0 0 5px var(--neon-violet);
+            }
+            50% { 
+                opacity: 1;
+                box-shadow: 0 0 20px var(--neon-violet), 0 0 30px var(--neon-violet);
+            }
+        }
+
+        @keyframes dotPulseGreen {
+            0%, 100% { 
+                opacity: 0.4;
+                box-shadow: 0 0 5px var(--neon-green);
+            }
+            50% { 
+                opacity: 1;
+                box-shadow: 0 0 20px var(--neon-green), 0 0 30px var(--neon-green);
+            }
+        }
+
+        /* Top Vertical Color Strip */
+        .top-color-strip {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--neon-cyan);
+            border-radius: 0 0 5px 5px;
+            box-shadow: 0 0 15px var(--neon-cyan);
+            transition: all 0.8s ease;
+            z-index: 11;
+        }
+
+        .branding {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-violet));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(0, 255, 234, 0.3);
+        }
+
+        /* Screen Area */
+        .screen-area {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.4);
+            margin: 15px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+        }
+
+        /* IPNOTEC PING Startup Screen */
+        .ping-startup-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: opacity 0.8s ease;
+        }
+
+        .ping-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 48px;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-violet), var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            text-align: center;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            animation: pingGlow 3s infinite;
+        }
+
+        @keyframes pingGlow {
+            0%, 100% { text-shadow: 0 0 20px rgba(0, 255, 234, 0.5); }
+            50% { text-shadow: 0 0 40px rgba(157, 0, 255, 0.7); }
+        }
+
+        .ping-subtitle {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 14px;
+            color: var(--text-neon);
+            letter-spacing: 3px;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+        }
+
+        .node-selection-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            color: var(--text-primary);
+            margin-bottom: 30px;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        .node-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            width: 300px;
+            margin-bottom: 40px;
+        }
+
+        .node-option {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            color: white;
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .node-option:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 25px currentColor;
+        }
+
+        .node-option.selected {
+            border-color: white;
+            box-shadow: 0 0 30px white;
+            animation: nodePulse 2s infinite;
+        }
+
+        @keyframes nodePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .node-label {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 9px;
+            position: absolute;
+            bottom: -20px;
+            color: var(--text-secondary);
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Chat Interface */
+        .chat-interface {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        /* Chat Header */
+        .chat-header {
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .chat-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .chat-subtitle {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 11px;
+            color: var(--text-neon);
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        /* Chat Messages */
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 15px 20px;
+            border-radius: 15px;
+            position: relative;
+            animation: messageSlide 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+            font-size: 14px;
+            line-height: 1.4;
+            word-wrap: break-word;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        @keyframes messageSlide {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .message.user {
+            align-self: flex-end;
+            background: linear-gradient(135deg, 
+                rgba(0, 162, 255, 0.3), 
+                rgba(0, 255, 234, 0.2));
+            border: 1px solid rgba(0, 255, 234, 0.3);
+            border-bottom-right-radius: 5px;
+            color: var(--neon-cyan);
+        }
+
+        .message.bot {
+            align-self: flex-start;
+            background: rgba(30, 30, 60, 0.5);
+            border: 1px solid rgba(157, 0, 255, 0.3);
+            border-bottom-left-radius: 5px;
+            color: var(--text-primary);
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 11px;
+        }
+
+        .message-sender {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .sender-color {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 5px currentColor;
+        }
+
+        .message-time {
+            font-family: 'Share Tech Mono', monospace;
+            opacity: 0.7;
+            font-size: 10px;
+            color: var(--text-secondary);
+        }
+
+        /* Chat Input */
+        .chat-input-container {
+            padding: 15px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            gap: 15px;
+            z-index: 1;
+        }
+
+        .message-input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 255, 234, 0.2);
+            border-radius: 25px;
+            padding: 12px 20px;
+            color: var(--text-primary);
+            font-size: 14px;
+            outline: none;
+            font-family: 'Exo 2', sans-serif;
+            transition: var(--transition-smooth);
+        }
+
+        .message-input:focus {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 15px rgba(0, 255, 234, 0.3);
+        }
+
+        .send-button {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-blue));
+            border: none;
+            color: black;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-smooth);
+            font-size: 18px;
+            box-shadow: 0 0 15px rgba(0, 255, 234, 0.5);
+        }
+
+        .send-button:hover {
+            transform: scale(1.05) rotate(5deg);
+            box-shadow: 0 0 25px rgba(0, 255, 234, 0.8);
+        }
+
+        /* Glassmorphic Keypad */
+        .keypad-container {
+            height: 260px;
+            background: rgba(0, 0, 0, 0.4);
+            margin: 15px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: grid;
+            grid-template-rows: repeat(4, 1fr);
+            grid-template-columns: repeat(10, 1fr);
+            gap: 6px;
+            padding: 15px;
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        /* Key Styles */
+        .key {
+            background: var(--key-glass);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+
+        .key:active {
+            background: var(--key-pressed);
+            transform: scale(0.95);
+        }
+
+        .key.space {
+            grid-column: span 3;
+        }
+
+        .key.enter {
+            background: rgba(0, 162, 255, 0.2);
+            color: var(--neon-cyan);
+            font-weight: 700;
+            border-color: rgba(0, 255, 234, 0.3);
+        }
+
+        .key.backspace {
+            background: rgba(255, 0, 0, 0.2);
+            color: var(--neon-red);
+            border-color: rgba(255, 0, 0, 0.3);
+        }
+
+        /* Scrollbar */
+        .chat-messages::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--neon-cyan), var(--neon-violet));
+            border-radius: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .neon-device {
+                width: 95vw;
+                height: 90vh;
+            }
+            
+            .keypad-container {
+                height: 220px;
+                gap: 4px;
+                padding: 10px;
+            }
+            
+            .key {
+                font-size: 12px;
+            }
+            
+            .node-grid {
+                width: 90%;
+                gap: 10px;
+            }
+            
+            .node-option {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="ipnotec-grid"></div>
+
+    <!-- Glassmorphic Device -->
+    <div class="neon-device" id="deviceFrame">
+        <!-- Left Vertical Color Bar -->
+        <div class="vertical-color-bar" id="verticalColorBar">
+            <!-- Color segments will be added dynamically -->
+        </div>
+
+        <!-- Top Color Strip (Always Lit) -->
+        <div class="top-color-strip" id="topColorStrip"></div>
+
+        <!-- Frame Border Glow -->
+        <div class="frame-glow" id="frameGlow"></div>
+
+        <!-- Device Top Bar -->
+        <div class="device-top-bar">
+            <div class="three-dots-indicator">
+                <div class="status-dot"></div>
+                <div class="status-dot"></div>
+                <div class="status-dot"></div>
+            </div>
+            <div class="branding" id="deviceBranding">IPNOTEC PING</div>
+            <div class="status-icon" id="statusIcon">
+                <i class="fas fa-circle" style="color: var(--neon-green); font-size: 10px;"></i>
+            </div>
+        </div>
+
+        <!-- Screen Area -->
+        <div class="screen-area">
+            <!-- IPNOTEC PING Startup Screen -->
+            <div class="ping-startup-screen" id="pingStartupScreen">
+                <div class="ping-logo">IPNOTEC</div>
+                <div class="ping-subtitle">SYSTEM INITIALIZATION</div>
+                <div class="node-selection-title">SELECT YOUR NODE COLOR</div>
+                <div class="node-grid" id="nodeGrid">
+                    <!-- Node options will be added dynamically -->
+                </div>
+                <button class="send-button" id="confirmNodeButton" onclick="confirmNodeSelection()" style="width: 200px; border-radius: 25px; height: 50px;">
+                    <i class="fas fa-check"></i> CONNECT TO NETWORK
+                </button>
+            </div>
+
+            <!-- Chat Interface -->
+            <div class="chat-interface" id="chatInterface">
+                <!-- Chat Header -->
+                <div class="chat-header">
+                    <div class="chat-title">IPNOTEC NEON NETWORK</div>
+                    <div class="chat-subtitle">NODE: <span id="currentUserNode">CYAN</span> • SYSTEM: <span id="systemStatus">ONLINE</span></div>
+                </div>
+
+                <!-- Chat Messages -->
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Messages will be added here dynamically -->
+                </div>
+
+                <!-- Chat Input -->
+                <div class="chat-input-container">
+                    <input type="text" class="message-input" id="messageInput" placeholder="Type your message..." />
+                    <button class="send-button" id="sendButton">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Glassmorphic Keypad -->
+        <div class="keypad-container" id="keypad">
+            <!-- First Row -->
+            <div class="key key-q">Q</div>
+            <div class="key key-w">W</div>
+            <div class="key key-e">E</div>
+            <div class="key key-r">R</div>
+            <div class="key key-t">T</div>
+            <div class="key key-y">Y</div>
+            <div class="key key-u">U</div>
+            <div class="key key-i">I</div>
+            <div class="key key-o">O</div>
+            <div class="key key-p">P</div>
+
+            <!-- Second Row -->
+            <div class="key key-a">A</div>
+            <div class="key key-s">S</div>
+            <div class="key key-d">D</div>
+            <div class="key key-f">F</div>
+            <div class="key key-g">G</div>
+            <div class="key key-h">H</div>
+            <div class="key key-j">J</div>
+            <div class="key key-k">K</div>
+            <div class="key key-l">L</div>
+
+            <!-- Third Row -->
+            <div class="key key-shift special">↑</div>
+            <div class="key key-z">Z</div>
+            <div class="key key-x">X</div>
+            <div class="key key-c">C</div>
+            <div class="key key-v">V</div>
+            <div class="key key-b">B</div>
+            <div class="key key-n">N</div>
+            <div class="key key-m">M</div>
+            <div class="key key-backspace special"><i class="fas fa-backspace"></i></div>
+
+            <!-- Fourth Row -->
+            <div class="key key-symbols special">?123</div>
+            <div class="key key-mic special"><i class="fas fa-microphone"></i></div>
+            <div class="key key-space space">SPACE</div>
+            <div class="key key-comma special">,</div>
+            <div class="key key-period special">.</div>
+            <div class="key key-enter enter">ENTER</div>
+        </div>
+    </div>
+
+    <script>
+        // App State
+        let userNodeColor = 'cyan';
+        let userNodeName = 'CYAN EXPLORER';
+        let isSystemOnline = true;
+        let lastMessageColor = null;
+        let activeFrameGlow = null;
+        
+        // Color Configuration
+        const colorConfig = {
+            violet: { hex: '#9d00ff', name: 'VIOLET VISIONARY' },
+            indigo: { hex: '#5d00ff', name: 'INDIGO INNOVATOR' },
+            blue: { hex: '#00a2ff', name: 'BLUE STRATEGIST' },
+            cyan: { hex: '#00ffea', name: 'CYAN EXPLORER' },
+            green: { hex: '#00ff9d', name: 'GREEN ENTREPRENEUR' },
+            yellow: { hex: '#fff000', name: 'YELLOW PIONEER' },
+            orange: { hex: '#ff5d00', name: 'ORANGE CREATOR' },
+            red: { hex: '#ff0000', name: 'RED DISRUPTOR' },
+            pink: { hex: '#ff00cc', name: 'PINK DREAMER' },
+            white: { hex: '#ffffff', name: 'WHITE ARCHITECT' }
+        };
+        
+        // IPNOTEC Network Participants
+        const networkParticipants = [
+            { name: 'QUANTUM-X', color: 'violet', role: 'AI Research Lead' },
+            { name: 'NOVA-NODE', color: 'indigo', role: 'Blockchain Architect' },
+            { name: 'CYBER-SYNTH', color: 'blue', role: 'Wearable Tech Expert' },
+            { name: 'ECHO-SPHERE', color: 'cyan', role: 'Smart Home Systems' },
+            { name: 'GREEN-FLUX', color: 'green', role: 'Sustainable Tech' },
+            { name: 'YELLOW-PULSE', color: 'yellow', role: 'Energy Innovation' },
+            { name: 'ORANGE-WAVE', color: 'orange', role: 'Music & Entertainment' },
+            { name: 'RED-CORE', color: 'red', role: 'Security Systems' },
+            { name: 'PINK-DREAM', color: 'pink', role: 'Design & UX' },
+            { name: 'WHITE-MATRIX', color: 'white', role: 'Infrastructure' }
+        ];
+        
+        // IPNOTEC Chat Topics
+        const ipnotecTopics = [
+            "IPNOTEC WATCH revolutionizing smart wearables - phoneless, keyless, paperless ecosystem",
+            "The future of work: IPNOTEC coworking spaces with holographic meeting rooms",
+            "Blockchain transforming real estate - fractional ownership through IPNOTEC tokens",
+            "IPNOTEC STUDIOS producing techno music that syncs with neural patterns",
+            "LAND ROVER x IPNOTEC creating self-driving adventure vehicles with AR navigation",
+            "HARLEY DAVIDSON electric bikes with IPNOTEC neural interface controls",
+            "Container houses reimagined: IPNOTEC modular smart homes with AI management",
+            "International citizens living in IPNOTEC digital nomad hubs worldwide",
+            "Spirituality meets tech: IPNOTEC meditation pods with biofeedback systems",
+            "Steve Jobs' vision realized: IPNOTEC creating the next century's iconic products",
+            "IPNOTEC becoming the organization of the century - merging tech, design, and consciousness",
+            "Smart cities powered by IPNOTEC mesh networks - 5G+, IoT, and AI integration",
+            "The IPNOTEC PHONELESS revolution: direct neural communication devices",
+            "KEYLESS society: biometric and behavioral authentication everywhere",
+            "PAPERLESS ecosystem: all documents as interactive holograms",
+            "IPNOTEC TECHNO MUSIC festivals with immersive VR experiences",
+            "Real estate revolution: AI-driven property valuation and automated management",
+            "Space tourism infrastructure designed by IPNOTEC engineers",
+            "Quantum computing applications in daily life through IPNOTEC platforms",
+            "Neurotechnology advancements: IPNOTEC brain-computer interfaces for creativity"
+        ];
+        
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize vertical color bar
+            initializeVerticalColorBar();
+            
+            // Initialize node selection grid
+            initializeNodeGrid();
+            
+            // Setup event listeners
+            document.getElementById('sendButton').addEventListener('click', sendMessage);
+            document.getElementById('messageInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+            
+            // Setup keypad listeners
+            document.querySelectorAll('.key').forEach(key => {
+                key.addEventListener('click', handleKeypadClick);
+                key.addEventListener('mousedown', function() {
+                    this.style.transform = 'scale(0.95)';
+                });
+                key.addEventListener('mouseup', function() {
+                    this.style.transform = 'scale(1)';
+                });
+                key.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+            
+            // Simulate system initialization
+            simulateSystemBoot();
+        });
+        
+        // Initialize Vertical Color Bar
+        function initializeVerticalColorBar() {
+            const verticalBar = document.getElementById('verticalColorBar');
+            
+            Object.keys(colorConfig).forEach(colorKey => {
+                const segment = document.createElement('div');
+                segment.className = 'color-segment';
+                segment.id = `segment-${colorKey}`;
+                segment.style.backgroundColor = colorConfig[colorKey].hex;
+                verticalBar.appendChild(segment);
+            });
+        }
+        
+        // Initialize Node Grid
+        function initializeNodeGrid() {
+            const nodeGrid = document.getElementById('nodeGrid');
+            
+            Object.keys(colorConfig).forEach(colorKey => {
+                const nodeOption = document.createElement('div');
+                nodeOption.className = 'node-option';
+                if (colorKey === userNodeColor) {
+                    nodeOption.classList.add('selected');
+                }
+                nodeOption.style.backgroundColor = colorConfig[colorKey].hex;
+                nodeOption.dataset.color = colorKey;
+                nodeOption.innerHTML = `
+                    ${colorKey.charAt(0).toUpperCase()}
+                    <div class="node-label">${colorConfig[colorKey].name.split(' ')[0]}</div>
+                `;
+                
+                nodeOption.addEventListener('click', function() {
+                    selectNode(this.dataset.color);
+                });
+                
+                nodeGrid.appendChild(nodeOption);
+            });
+        }
+        
+        // Select Node
+        function selectNode(color) {
+            userNodeColor = color;
+            userNodeName = colorConfig[color].name;
+            
+            // Update UI
+            document.querySelectorAll('.node-option').forEach(node => {
+                node.classList.remove('selected');
+            });
+            document.querySelector(`.node-option[data-color="${color}"]`).classList.add('selected');
+            
+            // Update top color strip
+            updateTopColorStrip(color);
+        }
+        
+        // Confirm Node Selection
+        function confirmNodeSelection() {
+            const pingScreen = document.getElementById('pingStartupScreen');
+            const chatInterface = document.getElementById('chatInterface');
+            const deviceBranding = document.getElementById('deviceBranding');
+            
+            // Update branding
+            deviceBranding.textContent = "IPNOTEC NEON";
+            
+            // Transition to chat interface
+            pingScreen.style.opacity = '0';
+            setTimeout(() => {
+                pingScreen.style.display = 'none';
+                chatInterface.style.opacity = '1';
+            }, 800);
+            
+            // Update user node display
+            document.getElementById('currentUserNode').textContent = colorConfig[userNodeColor].name.split(' ')[0];
+            
+            // Add welcome messages
+            setTimeout(() => {
+                addBotMessage('SYSTEM', `WELCOME TO IPNOTEC NETWORK, ${userNodeName}`, 'cyan');
+                setTimeout(() => {
+                    addBotMessage('QUANTUM-X', 'THE FUTURE BELONGS TO THOSE WHO CODE REALITY', 'violet');
+                    setTimeout(() => {
+                        addBotMessage('CYBER-SYNTH', 'YOUR NODE IS NOW SYNCED WITH IPNOTEC ECOSYSTEM', 'blue');
+                    }, 1500);
+                }, 1000);
+            }, 500);
+            
+            // Start periodic bot messages
+            setInterval(sendRandomBotMessage, 15000);
+        }
+        
+        // Update Top Color Strip
+        function updateTopColorStrip(color) {
+            const topStrip = document.getElementById('topColorStrip');
+            topStrip.style.backgroundColor = colorConfig[color].hex;
+            topStrip.style.boxShadow = `0 0 20px ${colorConfig[color].hex}`;
+        }
+        
+        // Simulate System Boot
+        function simulateSystemBoot() {
+            const statusIcon = document.getElementById('statusIcon');
+            let bootSequence = 0;
+            
+            const bootInterval = setInterval(() => {
+                bootSequence++;
+                
+                switch(bootSequence) {
+                    case 1:
+                        statusIcon.innerHTML = '<i class="fas fa-circle" style="color: var(--neon-yellow); font-size: 10px;"></i>';
+                        break;
+                    case 2:
+                        statusIcon.innerHTML = '<i class="fas fa-circle" style="color: var(--neon-orange); font-size: 10px;"></i>';
+                        break;
+                    case 3:
+                        statusIcon.innerHTML = '<i class="fas fa-circle" style="color: var(--neon-red); font-size: 10px;"></i>';
+                        break;
+                    case 4:
+                        statusIcon.innerHTML = '<i class="fas fa-circle" style="color: var(--neon-green); font-size: 10px;"></i>';
+                        clearInterval(bootInterval);
+                        break;
+                }
+            }, 500);
+        }
+        
+        // Handle Keypad Clicks
+        function handleKeypadClick(e) {
+            const key = e.currentTarget;
+            const keyText = key.textContent.trim();
+            const input = document.getElementById('messageInput');
+            
+            if (key.classList.contains('key-backspace')) {
+                input.value = input.value.slice(0, -1);
+            } else if (key.classList.contains('key-space')) {
+                input.value += ' ';
+            } else if (key.classList.contains('key-enter')) {
+                sendMessage();
+            } else if (key.classList.contains('special')) {
+                // Handle special keys
+                if (keyText === '↑') {
+                    // Shift - not implemented
+                } else if (keyText === '?123') {
+                    // Symbols - not implemented
+                } else if (keyText === ',') {
+                    input.value += ',';
+                } else if (keyText === '.') {
+                    input.value += '.';
+                }
+            } else {
+                input.value += keyText;
+            }
+            
+            input.focus();
+        }
+        
+        // Send Message
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                addUserMessage(message);
+                input.value = '';
+                
+                // Bot response after delay
+                setTimeout(() => {
+                    const randomBot = networkParticipants[Math.floor(Math.random() * networkParticipants.length)];
+                    const response = generateBotResponse(message);
+                    addBotMessage(randomBot.name, response, randomBot.color);
+                }, 1000);
+            }
+        }
+        
+        // Add User Message
+        function addUserMessage(text) {
+            const messagesContainer = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message user';
+            messageDiv.innerHTML = `
+                <div class="message-header">
+                    <div class="message-sender">
+                        <span class="sender-color" style="background-color: ${colorConfig[userNodeColor].hex};"></span>
+                        YOU (${userNodeName})
+                    </div>
+                    <div class="message-time">${getCurrentTime()}</div>
+                </div>
+                <div>${text}</div>
+            `;
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            // Trigger visual effects for user's color
+            triggerColorEffects(userNodeColor);
+        }
+        
+        // Add Bot Message
+        function addBotMessage(sender, text, color) {
+            const messagesContainer = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message bot';
+            messageDiv.innerHTML = `
+                <div class="message-header">
+                    <div class="message-sender">
+                        <span class="sender-color" style="background-color: ${colorConfig[color].hex};"></span>
+                        ${sender}
+                    </div>
+                    <div class="message-time">${getCurrentTime()}</div>
+                </div>
+                <div>${text}</div>
+            `;
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            // Trigger visual effects for this color
+            triggerColorEffects(color);
+        }
+        
+        // Trigger Color Effects
+        function triggerColorEffects(color) {
+            // Update vertical color bar
+            activateColorSegment(color);
+            
+            // Update top color strip
+            updateTopColorStrip(color);
+            
+            // Trigger frame glow
+            triggerFrameGlow(color);
+        }
+        
+        // Activate Color Segment in Vertical Bar
+        function activateColorSegment(color) {
+            // Deactivate all segments first
+            document.querySelectorAll('.color-segment').forEach(segment => {
+                segment.classList.remove('active');
+            });
+            
+            // Activate the target segment
+            const segment = document.getElementById(`segment-${color}`);
+            if (segment) {
+                segment.classList.add('active');
+                
+                // Deactivate after 3 seconds
+                setTimeout(() => {
+                    segment.classList.remove('active');
+                }, 3000);
+            }
+        }
+        
+        // Trigger Frame Glow
+        function triggerFrameGlow(color) {
+            const frameGlow = document.getElementById('frameGlow');
+            const colorHex = colorConfig[color].hex;
+            
+            // Clear any existing glow animation
+            if (activeFrameGlow) {
+                clearTimeout(activeFrameGlow);
+                frameGlow.style.opacity = '0';
+            }
+            
+            // Apply new glow
+            frameGlow.style.background = `radial-gradient(circle at center, ${colorHex}20, transparent 70%)`;
+            frameGlow.style.boxShadow = `0 0 60px ${colorHex}80, inset 0 0 60px ${colorHex}40`;
+            frameGlow.style.opacity = '1';
+            
+            // Remove glow after 2 seconds
+            activeFrameGlow = setTimeout(() => {
+                frameGlow.style.opacity = '0';
+                activeFrameGlow = null;
+            }, 2000);
+        }
+        
+        // Send Random Bot Message
+        function sendRandomBotMessage() {
+            const randomBot = networkParticipants[Math.floor(Math.random() * networkParticipants.length)];
+            const randomTopic = ipnotecTopics[Math.floor(Math.random() * ipnotecTopics.length)];
+            addBotMessage(randomBot.name, randomTopic, randomBot.color);
+        }
+        
+        // Generate Bot Response
+        function generateBotResponse(userMessage) {
+            const upperMessage = userMessage.toUpperCase();
+            
+            // Check for IPNOTEC-related keywords
+            if (upperMessage.includes('IPNOTEC') || upperMessage.includes('ECOSYSTEM')) {
+                return "IPNOTEC is building the future: phoneless, keyless, paperless society with seamless integration across all devices.";
+            } else if (upperMessage.includes('WATCH') || upperMessage.includes('WEARABLE')) {
+                return "IPNOTEC WATCH uses neural interfaces to project holographic displays directly to your retina. No phone needed.";
+            } else if (upperMessage.includes('BLOCKCHAIN') || upperMessage.includes('TOKEN')) {
+                return "IPNOTEC blockchain will revolutionize property ownership through fractional NFT-based real estate tokens.";
+            } else if (upperMessage.includes('COWORK') || upperMessage.includes('WORKSPACE')) {
+                return "IPNOTEC coworking spaces feature holographic meeting rooms, neuro-feedback environments, and global network access.";
+            } else if (upperMessage.includes('MUSIC') || upperMessage.includes('TECHNO')) {
+                return "IPNOTEC STUDIOS creates adaptive music that changes based on your biometrics and environment. The future of entertainment.";
+            } else if (upperMessage.includes('HOUSE') || upperMessage.includes('HOME')) {
+                return "Container houses reimagined: IPNOTEC modular smart homes with AI management, self-sustaining energy, and holographic interiors.";
+            } else if (upperMessage.includes('CAR') || upperMessage.includes('VEHICLE')) {
+                return "LAND ROVER x IPNOTEC vehicles feature AR navigation, self-driving capabilities, and integrated workspace environments.";
+            } else if (upperMessage.includes('SPIRITUAL') || upperMessage.includes('MEDITATION')) {
+                return "IPNOTEC meditation pods use biofeedback and binaural beats to induce deep states of consciousness in minutes.";
+            } else if (upperMessage.includes('STEVE') || upperMessage.includes('JOBS')) {
+                return "Steve Jobs envisioned seamless integration of technology and life. IPNOTEC is realizing that vision for the 21st century.";
+            } else if (upperMessage.includes('INTERNATIONAL') || upperMessage.includes('NOMAD')) {
+                return "IPNOTEC digital nomad hubs provide global citizens with seamless work/life integration across 50+ countries.";
+            }
+            
+            // Default responses
+            const responses = [
+                "The IPNOTEC network processes your query through quantum algorithms. Result: affirmative.",
+                "Neural analysis confirms alignment with IPNOTEC future vision. Proceed with implementation.",
+                "Your input resonates at optimal frequency for innovation. The ecosystem adapts accordingly.",
+                "Quantum entanglement patterns detected in your message. The future is already responding.",
+                "IPNOTEC AI networks are processing millions of similar queries worldwide. You're not alone.",
+                "The collective consciousness of IPNOTEC users amplifies this concept. Implementation timeline accelerated.",
+                "Your neural imprint has been logged in the IPNOTEC innovation database. Thank you for contributing.",
+                "Synchronizing with global IPNOTEC nodes to validate and expand upon your idea.",
+                "The holographic consensus engine approves this direction. Reality manifestation in progress.",
+                "IPNOTEC predictive algorithms show 94.7% probability of success for this concept."
+            ];
+            
+            return responses[Math.floor(Math.random() * responses.length)];
+        }
+        
+        // Get Current Time
+        function getCurrentTime() {
+            const now = new Date();
+            return `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+        }
+    </script>
+</body>
+</html>
